@@ -670,7 +670,7 @@ export default function Display() {
       <header className="py-8 px-8">
         <div className="max-w-[1920px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
-            <h1 className="text-5xl lg:text-7xl font-bold leading-tight drop-shadow-sm tracking-tight">{masjidData.name}</h1>
+            <h1 className="font-bold leading-tight drop-shadow-sm tracking-tight text-[clamp(2rem,5vw,4.5rem)] lg:text-[clamp(2.5rem,4vw,5rem)] [text-wrap:balance]">{masjidData.name}</h1>
             <p className="text-xl lg:text-2xl text-white/70 mt-3">{masjidData.location}</p>
           </div>
           {/* Current Time Display */}
