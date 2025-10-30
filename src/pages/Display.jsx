@@ -28,7 +28,7 @@ export default function Display() {
   const [announcements, setAnnouncements] = useState(defaultAnnouncements)
   const [donationInfo, setDonationInfo] = useState(defaultDonationInfo)
   const [displaySettings, setDisplaySettings] = useState(defaultDisplaySettings)
-  const [showConfigButton, setShowConfigButton] = useState(true)
+  const [showConfigButton, setShowConfigButton] = useState(false)
   const [showAthanCountdown, setShowAthanCountdown] = useState(false)
   const [showAthanMessage, setShowAthanMessage] = useState(false)
   const [athanCountdownPrayer, setAthanCountdownPrayer] = useState(null)
@@ -562,7 +562,7 @@ export default function Display() {
 
   // Full-screen countdown and message displays take priority
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B1220] via-[#0E1D34] to-[#0F2A47] text-white flex flex-col relative">
+    <div className={`h-screen overflow-hidden bg-gradient-to-br from-[#0B1220] via-[#0E1D34] to-[#0F2A47] text-white grid grid-rows-[auto,1fr,auto] relative ${showConfigButton ? '' : 'cursor-none'}`}>
       {/* Athan Countdown Screen - 30 seconds before */}
       {showAthanCountdown && athanCountdown && athanCountdownPrayer && (
         <div className="fixed inset-0 z-50 bg-gradient-to-br from-[#0B1220] via-[#0E1D34] to-[#0F2A47] flex items-center justify-center">
@@ -655,7 +655,7 @@ export default function Display() {
       {/* Floating Config Button - Appears on mouse movement, disappears after 3 seconds */}
       <button
         onClick={() => navigate('/admin')}
-        className={`fixed top-4 right-4 z-50 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-primary/90 transition-opacity duration-300 ${
+        className={`fixed top-4 right-4 z-50 bg-white/10 backdrop-blur-md border border-white/20 text-white p-3 rounded-full shadow-xl hover:bg-white/20 hover:border-white/30 transition-opacity duration-300 ${
           showConfigButton ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         aria-label="Admin Configuration"
@@ -667,18 +667,18 @@ export default function Display() {
       </button>
 
       {/* Header Section */}
-      <header className="py-8 px-8">
-        <div className="max-w-[1920px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <header className="py-6 px-6">
+        <div className="max-w-[1920px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div>
-            <h1 className="font-bold leading-tight drop-shadow-sm tracking-tight text-[clamp(2rem,5vw,4.5rem)] lg:text-[clamp(2.5rem,4vw,5rem)] [text-wrap:balance]">{masjidData.name}</h1>
-            <p className="text-xl lg:text-2xl text-white/70 mt-3">{masjidData.location}</p>
+            <h1 className="font-bold leading-tight drop-shadow-sm tracking-tight text-[clamp(2rem,5vw,4.2rem)] lg:text-[clamp(2.3rem,4vw,4.8rem)] [text-wrap:balance]">{masjidData.name}</h1>
+            <p className="text-[clamp(1rem,2vw,1.25rem)] lg:text-[clamp(1rem,1.4vw,1.375rem)] text-white/70 mt-2">{masjidData.location}</p>
           </div>
           {/* Current Time Display */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl px-6 lg:px-8 py-4 border border-white/20 shadow-lg">
-            <div className="text-4xl lg:text-5xl font-bold leading-tight mb-1 font-mono tabular-nums tracking-wide min-w-[200px] lg:min-w-[240px] text-center">
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl px-5 lg:px-6 py-3 border border-white/20 shadow-lg">
+            <div className="text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(1.75rem,2.4vw,3rem)] font-bold leading-tight mb-1 font-mono tabular-nums tracking-wide min-w-[180px] lg:min-w-[220px] text-center whitespace-nowrap">
               {formattedTime}
             </div>
-            <div className="text-lg lg:text-xl text-white/70">
+            <div className="text-[clamp(0.9rem,1.6vw,1.125rem)] lg:text-[clamp(1rem,1.2vw,1.125rem)] text-white/70">
               {formattedDate}
             </div>
           </div>
@@ -686,19 +686,19 @@ export default function Display() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-[1920px] mx-auto px-8 py-8 w-full pb-48 space-y-8">
+      <main className="max-w-[1920px] mx-auto px-6 py-6 w-full overflow-hidden space-y-6">
         
         {/* Current Prayer Status or Next Prayer - Large Prominent Display */}
         {currentPrayer ? (
-          <div className="bg-white/15 backdrop-blur-md rounded-2xl p-8 lg:p-10 shadow-2xl border-2 border-white/40 ring-2 ring-white/30">
+          <div className="bg-white/15 backdrop-blur-md rounded-2xl p-6 lg:p-8 shadow-2xl border-2 border-white/40 ring-2 ring-white/30">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="flex-1">
-                <div className="text-white/90 text-xl lg:text-2xl font-semibold mb-3 tracking-wide uppercase">Athan Called</div>
-                <div className="text-6xl lg:text-7xl font-bold mb-6 lg:mb-4">{currentPrayer.prayer.name || 'Prayer'}</div>
+                <div className="text-white/90 text-[clamp(1rem,2.2vw,1.25rem)] lg:text-[clamp(1.1rem,1.6vw,1.4rem)] font-semibold mb-3 tracking-wide uppercase">Athan Called</div>
+                <div className="text-[clamp(2.2rem,5vw,3.5rem)] lg:text-[clamp(2.6rem,3.6vw,4rem)] font-bold mb-5 lg:mb-4">{currentPrayer.prayer.name || 'Prayer'}</div>
                 <div className="flex flex-col sm:flex-row gap-8 lg:gap-10 mt-6">
                   <div>
-                    <div className="text-white/70 text-lg lg:text-xl">Iqama Time</div>
-                    <div className="text-3xl lg:text-4xl font-bold">
+                    <div className="text-white/70 text-[clamp(1rem,2vw,1.25rem)] lg:text-[clamp(1rem,1.4vw,1.25rem)]">Iqama Time</div>
+                    <div className="text-[clamp(1.6rem,3.2vw,2rem)] lg:text-[clamp(1.8rem,2.4vw,2.25rem)] font-bold">
                       {formatTimeByFormat(currentPrayer.iqamaTime, displaySettings.timeFormat)}
                     </div>
                   </div>
@@ -709,9 +709,9 @@ export default function Display() {
                   <PrayerIcon prayerName={currentPrayer.prayer.name} className="w-full h-full" />
                 </div>
                 {iqamaCountdownInProgress && (
-                  <div className="text-right bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/20">
-                    <div className="text-white/70 text-xs uppercase tracking-wider mb-1">Iqama in</div>
-                    <div className="font-mono tracking-wider text-3xl lg:text-4xl font-bold text-white">
+                  <div className="text-right bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2.5 border border-white/20">
+                    <div className="text-white/70 text-[0.7rem] uppercase tracking-wider mb-1">Iqama in</div>
+                    <div className="font-mono tracking-wider text-[clamp(1.4rem,3vw,1.9rem)] lg:text-[clamp(1.6rem,2.2vw,2.25rem)] font-bold text-white">
                       {iqamaCountdownInProgress.hours > 0 
                         ? `${String(iqamaCountdownInProgress.hours).padStart(2, '0')}:${String(iqamaCountdownInProgress.minutes).padStart(2, '0')}:${String(iqamaCountdownInProgress.seconds).padStart(2, '0')}`
                         : `${String(iqamaCountdownInProgress.minutes).padStart(2, '0')}:${String(iqamaCountdownInProgress.seconds).padStart(2, '0')}`
@@ -723,29 +723,29 @@ export default function Display() {
             </div>
           </div>
         ) : nextPrayer && nextPrayer.athanTime ? (
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 lg:p-10 shadow-2xl border border-white/20 ring-1 ring-white/10">
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 lg:p-8 shadow-2xl border border-white/20 ring-1 ring-white/10">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="flex-1">
-                <div className="text-white/80 text-xl lg:text-2xl font-semibold mb-3 tracking-wide uppercase">Next Prayer</div>
-                <div className="text-6xl lg:text-7xl font-bold mb-6 lg:mb-4">{nextPrayer.name || 'Prayer'}</div>
+                <div className="text-white/80 text-[clamp(1rem,2.2vw,1.25rem)] lg:text-[clamp(1.1rem,1.6vw,1.4rem)] font-semibold mb-3 tracking-wide uppercase">Next Prayer</div>
+                <div className="text-[clamp(2.2rem,5vw,3.5rem)] lg:text-[clamp(2.6rem,3.6vw,4rem)] font-bold mb-5 lg:mb-4">{nextPrayer.name || 'Prayer'}</div>
                 
                 <div className="flex flex-col sm:flex-row gap-8 lg:gap-10 mt-6">
                   <div>
-                    <div className="text-white/70 text-lg lg:text-xl">Athan</div>
-                    <div className="text-3xl lg:text-4xl font-bold">
+                    <div className="text-white/70 text-[clamp(1rem,2vw,1.25rem)] lg:text-[clamp(1rem,1.4vw,1.25rem)]">Athan</div>
+                    <div className="text-[clamp(1.6rem,3.2vw,2rem)] lg:text-[clamp(1.8rem,2.4vw,2.25rem)] font-bold">
                       {formatTimeByFormat(nextPrayer.athanTime, displaySettings.timeFormat)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-white/70 text-lg lg:text-xl">Iqama</div>
-                    <div className="text-3xl lg:text-4xl font-bold">
+                    <div className="text-white/70 text-[clamp(1rem,2vw,1.25rem)] lg:text-[clamp(1rem,1.4vw,1.25rem)]">Iqama</div>
+                    <div className="text-[clamp(1.6rem,3.2vw,2rem)] lg:text-[clamp(1.8rem,2.4vw,2.25rem)] font-bold">
                       {formatTimeByFormat(
                         calculateIqamaTime(nextPrayer.athanTime || '12:00', nextPrayer.offsetMinutes || 10),
                         displaySettings.timeFormat
                       )}
                     </div>
                     {iqamaCountdown && (
-                      <div className="text-white/50 text-sm mt-1">
+                      <div className="text-white/50 text-[clamp(0.8rem,1.6vw,0.95rem)] mt-1">
                         ({iqamaCountdown.hours > 0 ? `${iqamaCountdown.hours}h ` : ''}{iqamaCountdown.minutes}m later)
                       </div>
                     )}
@@ -757,9 +757,9 @@ export default function Display() {
                   <PrayerIcon prayerName={nextPrayer.name} className="w-full h-full" />
                 </div>
                 {athanCountdown && (
-                  <div className="text-right bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/20">
-                    <div className="text-white/70 text-xs uppercase tracking-wider mb-1">Athan in</div>
-                    <div className="font-mono tracking-wider text-3xl lg:text-4xl font-bold text-white">
+                  <div className="text-right bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2.5 border border-white/20">
+                    <div className="text-white/70 text-[0.7rem] uppercase tracking-wider mb-1">Athan in</div>
+                    <div className="font-mono tracking-wider text-[clamp(1.4rem,3vw,1.9rem)] lg:text-[clamp(1.6rem,2.2vw,2.25rem)] font-bold text-white">
                       {athanCountdown.hours > 0 
                         ? `${String(athanCountdown.hours).padStart(2, '0')}:${String(athanCountdown.minutes).padStart(2, '0')}:${String(athanCountdown.seconds).padStart(2, '0')}`
                         : `${String(athanCountdown.minutes).padStart(2, '0')}:${String(athanCountdown.seconds).padStart(2, '0')}`
@@ -773,7 +773,7 @@ export default function Display() {
         ) : null}
 
         {/* All Prayer Times - Horizontal Row (Exclude Jumuah on Friday) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
           {currentPrayerTimes.length > 0 
             ? currentPrayerTimes.filter(p => p && p.athanTime && !p.name.startsWith('Jumuah')).map((prayer) => {
                 // Prioritize currentPrayer, otherwise highlight nextPrayer
@@ -815,8 +815,8 @@ export default function Display() {
 
         {/* Jumuah Prayers - Below Regular Prayers (Friday Only) */}
         {isFriday && jumuahTimes && jumuahTimes.length > 0 && (
-          <div className="mt-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center">
+          <div className="mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 justify-items-center">
               {jumuahTimes.slice(0, 3).map((jumuah, index) => {
                 const jumuahPrayer = {
                   name: getJumuahName(index, jumuahTimes.length),
@@ -843,8 +843,8 @@ export default function Display() {
 
         {/* Next Friday Jumuah Preview (Shown on non-Friday days) */}
         {!isFriday && jumuahTimes && jumuahTimes.length > 0 && (
-          <div className="mt-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center">
+          <div className="mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 justify-items-center">
               {jumuahTimes.slice(0, 3).map((jumuah, index) => {
                 const jumuahPrayer = {
                   name: getJumuahName(index, jumuahTimes.length),
@@ -870,8 +870,8 @@ export default function Display() {
         )}
       </main>
 
-      {/* Footer Section - Fixed at bottom */}
-      <footer className="fixed bottom-0 left-0 right-0 z-10">
+      {/* Footer Section - Always visible within grid */}
+      <footer className="z-10">
         <AnnouncementsTicker announcements={announcements} />
         <DonationBanner donationInfo={donationInfo} />
       </footer>
