@@ -176,8 +176,7 @@ export default function Display() {
   const formattedTime = currentTime.toLocaleTimeString('en-US', {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
+    hour12: displaySettings?.timeFormat !== '24',
   })
 
   // Helper: ordinal label for Jumuah names
